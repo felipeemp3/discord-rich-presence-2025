@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador de Rich Presence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Added modern header with profile dropdown -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <i class="fab fa-discord header-icon"></i>
+                    <h1>Rich Presence Manager</h1>
+                </div>
+                <div class="header-right">
+                    <div class="profile-dropdown">
+                        <button class="dropdown-btn" id="profileDropdownBtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="currentProfileName">Seleccionar Perfil</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </button>
+                        <div class="dropdown-content" id="profileDropdownContent">
+                            <div class="dropdown-header">
+                                <i class="fas fa-bookmark"></i>
+                                Perfiles Guardados
+                            </div>
+                            <div class="dropdown-search">
+                                <input type="text" id="profileSearch" placeholder="Buscar perfil...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <ul id="savedProfiles" class="dropdown-list"></ul>
+                            <div class="dropdown-footer">
+                                <button class="new-profile-btn" id="newProfileBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Nuevo Perfil
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Improved form layout with better visual hierarchy -->
+        <main class="main-content">
+            <div class="form-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Configuración</h2>
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Desconectado</span>
+                    </div>
+                </div>
+                
+                <form id="presenceForm" class="presence-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="clientId">
+                                <i class="fas fa-key"></i>
+                                Client ID de Discord
+                            </label>
+                            <input type="text" id="clientId" required placeholder="Tu Client ID de Discord">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileName">
+                                <i class="fas fa-tag"></i>
+                                Nombre del perfil
+                            </label>
+                            <input type="text" id="profileName" placeholder="Nombre para guardar este perfil">
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="state">
+                                <i class="fas fa-info-circle"></i>
+                                Estado
+                            </label>
+                            <input type="text" id="state" placeholder="Ej: Jugando a...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="details">
+                                <i class="fas fa-list-alt"></i>
+                                Detalles
+                            </label>
+                            <input type="text" id="details" placeholder="Ej: Nivel 100">
+                        </div>
+                    </div>
+                    
+                    <!-- Improved button layout with better visual hierarchy -->
+                    <div class="action-buttons">
+                        <div class="primary-actions">
+                            <button type="button" id="startBtn" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                Iniciar Presence
+                            </button>
+                            <button type="button" id="stopBtn" class="btn btn-danger">
+                                <i class="fas fa-stop"></i>
+                                Detener Presence
+                            </button>
+                        </div>
+                        <div class="secondary-actions">
+                            <button type="button" id="saveBtn" class="btn btn-success">
+                                <i class="fas fa-save"></i>
+                                Guardar Perfil
+                            </button>
+                            <button type="button" id="deleteBtn" class="btn btn-warning">
+                                <i class="fas fa-trash"></i>
+                                Eliminar Perfil
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Enhanced status display -->
+            <div class="status-section">
+                <div id="status" class="status-message"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# =================================
+# REQUERIMIENTOS PARA DISCORD RICH PRESENCE APP
+# =================================
+
+# Electron (Framework principal)
+https://github.com/electron/electron
+
+# Discord RPC (Cliente moderno para Rich Presence)
+https://github.com/xhayper/discord-rpc
+
+# Electron Builder (Para empaquetado)
+https://github.com/electron-userland/electron-builder
+
+# =================================
+# Instalación recomendada:
+# =================================
+# 1. Instalar Node.js 18+ desde:
+https://nodejs.org/
+
+# 2. Ejecutar en terminal:
+npm install electron@28.0.0
+npm install @xhayper/discord-rpc@3.2.0
+npm install --save-dev electron-builder@24.0.0
+
+# =================================
+# Dependencias opcionales (si usas TypeScript):
+# =================================
+# Tipos para Node.js:
+https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node
+
+# Tipos para Electron:
+https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/electron

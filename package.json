@@ -1,0 +1,72 @@
+{
+  "name": "discord-rich-presence",
+  "productName": "Discord Rich Presence",
+  "version": "1.0.0",
+  "description": "Aplicación para personalizar tu Rich Presence en Discord",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-portable": "electron-builder --win --dir",
+    "create-icon": "electron-icon-builder --input=assets/icon.png --output=assets --flatten"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.3.0",
+    "electron-updater": "^6.6.2",
+    "fs-extra": "^11.1.1",
+    "npm": "^11.5.2",
+    "prune": "^0.0.2"
+  },
+  "devDependencies": {
+    "electron": "^37.3.0",
+    "electron-builder": "^24.0.0",
+    "electron-icon-builder": "^2.0.1"
+  },
+  "build": {
+    "appId": "com.tudominio.richpresence",
+    "copyright": "Copyright © 2025",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "publisherName": "Andres Felipe",
+      "fileAssociations": [
+        {
+          "ext": "drp",
+          "name": "Discord Rich Presence Profile",
+          "description": "Perfil de Discord Rich Presence",
+          "icon": "assets/icon.ico"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Discord Rich Presence",
+      "uninstallDisplayName": "${productName}"
+    },
+    "extraResources": [
+      {
+        "from": "src/profiles",
+        "to": "profiles"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "asar": true,
+    "directories": {
+      "output": "build"
+    }
+  },
+  "useHardLinks": false,
+  "author": "Andres Felipe"
+}
